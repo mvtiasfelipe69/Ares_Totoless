@@ -19,3 +19,4 @@ Un archivo por interacción: `ia/AAAA-MM-DD_usuario-github_tema.md`.
 | 2026-11-13 | @mvtiasfelipe69 | Reproductor global reactivo con Alpine.js y eliminación de js/app.js | js/playlists.js, index.html, js/app.js | [2026-11-13_mvtiasfelipe69_reproductor-alpine.md](2026-11-13_mvtiasfelipe69_reproductor-alpine.md) |
 | 2026-11-13 | @mvtiasfelipe69 | Dashboard personalizado, vista de administración por rol y ajustes responsivos | js/api.js, js/playlists.js, index.html | [2026-11-13_mvtiasfelipe69_admin-responsive.md](2026-11-13_mvtiasfelipe69_admin-responsive.md) |
 | 2026-11-13 | @mvtiasfelipe69 | Actualización de README.md con endpoints simulados y estructura real | README.md | [2026-11-13_mvtiasfelipe69_readme-completo.md](2026-11-13_mvtiasfelipe69_readme-completo.md) |
+| 2026-12-15 | @carlitos1009-udp | Modelo Playlist con Sequelize para la primera parte | [2026-12-15_carlitos1009-udp_modelo-playlist.md](./2026-12-15_carlitos1009-udp_modelo-playlist.md) |
