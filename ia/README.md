@@ -21,3 +21,4 @@ Un archivo por interacción: `ia/AAAA-MM-DD_usuario-github_tema.md`.
 | 2026-11-13 | @mvtiasfelipe69 | Actualización de README.md con endpoints simulados y estructura real | README.md | [2026-11-13_mvtiasfelipe69_readme-completo.md](2026-11-13_mvtiasfelipe69_readme-completo.md) |
 | 2026-12-15 | @carlitos1009-udp | Modelo Playlist con Sequelize para la primera parte | [2026-12-15_carlitos1009-udp_modelo-playlist.md](./2026-12-15_carlitos1009-udp_modelo-playlist.md) |
 | 2026-12-15 | @carlitos1009-udp | Tabla intermedia playlistcancion con sequelize p1 | [2026-12-15_carlitos1009-udp_tabla-playlistcancion.md](./2026-12-15_carlitos1009-udp_tabla-playlistcancion.md) |
+| 2026-12-15 | @carlitos1009-udp | Asociaciones de Playlist con Sequelize para la primera parte | [2026-12-15_carlitos1009-udp_asociaciones-playlist.md](./2026-12-15_carlitos1009-udp_asociaciones-playlist.md) |
