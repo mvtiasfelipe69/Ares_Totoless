@@ -398,6 +398,4 @@ Para la fila de ia/README.md, copia el formato de las filas que ya existen ahí 
 Después de eso: git status → git add → commit → push, desde la raíz.
 
 ## Qué aprendí
-- (con tus palabras: por qué el header se revisa antes de hacer split,
-  para qué sirve el return antes de res.status, la diferencia entre
-  export con nombre y export default, por qué 401 y no 400)
+aprendi principalmente para que y como funciona el autentica.js, el cual como su nombre indica ayuda a autenticar un token recibido, del archivo token.js, mas que nada la estructura y nuevas "funciones" por asi decirlo que desconocia como el split, la cual me ayudaba para verificar que el token fuera valido, mediante el arreglo que este entrega, tambien la estructura try catch que era algo que ya habia visto antes por encima pero ya la utilize y se como va de alguna manera sirviendo como un tipo de if/else, pero en este caso identifica un error con el else que seria el catch
