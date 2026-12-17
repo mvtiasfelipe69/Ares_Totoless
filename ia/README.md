@@ -22,3 +22,4 @@ Un archivo por interacción: `ia/AAAA-MM-DD_usuario-github_tema.md`.
 | 2026-12-15 | @carlitos1009-udp | Modelo Playlist con Sequelize para la primera parte | [2026-12-15_carlitos1009-udp_modelo-playlist.md](./2026-12-15_carlitos1009-udp_modelo-playlist.md) |
 | 2026-12-15 | @carlitos1009-udp | Tabla intermedia playlistcancion con sequelize p1 | [2026-12-15_carlitos1009-udp_tabla-playlistcancion.md](./2026-12-15_carlitos1009-udp_tabla-playlistcancion.md) |
 | 2026-12-15 | @carlitos1009-udp | Asociaciones de Playlist con Sequelize para la primera parte | [2026-12-15_carlitos1009-udp_asociaciones-playlist.md](./2026-12-15_carlitos1009-udp_asociaciones-playlist.md) |
+| 2026-12-17 | @carlitos1009-udp | Siembra de playlists y relaciones en playlistcancion para la primera parte | [2026-12-17_carlitos1009-udp_siembra-playlists.md](./2026-12-17_carlitos1009-udp_siembra-playlists.md) |
