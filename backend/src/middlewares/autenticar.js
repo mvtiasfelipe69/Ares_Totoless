@@ -20,3 +20,10 @@ export const autenticar = (req, res, next) => {
 }
 
 // [IA] fin
+// [IA] inicio · ia/2026-12-17_yisuscrist67_soloadmin.md
+
+export function soloAdmin(req,res,next){
+    if(req.usuario.rol !== 'admin') return res.status(403).json({error: 'No tienes permisos'});
+    next();
+}
+// [IA] fin
