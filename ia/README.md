@@ -24,3 +24,4 @@ Un archivo por interacción: `ia/AAAA-MM-DD_usuario-github_tema.md`.
 | 2026-12-15 | @carlitos1009-udp | Asociaciones de Playlist con Sequelize para la primera parte | [2026-12-15_carlitos1009-udp_asociaciones-playlist.md](./2026-12-15_carlitos1009-udp_asociaciones-playlist.md) |
 | 2026-12-17 | @carlitos1009-udp | Siembra de playlists y relaciones en playlistcancion para la primera parte | [2026-12-17_carlitos1009-udp_siembra-playlists.md](./2026-12-17_carlitos1009-udp_siembra-playlists.md) |
 | 2026-12-18 | @carlitos1009-udp | Middleware soloAutorOAdmin para autorización en playlists | [2026-12-18_carlitos1009-udp_middleware-solo-autor-o-admin.md](./2026-12-18_carlitos1009-udp_middleware-solo-autor-o-admin.md) |
+| 2026-12-18 | @carlitos1009-udp | Controlador y rutas CRUD de playlists | [2026-12-18_carlitos1009-udp_crud-playlists.md](./2026-12-18_carlitos1009-udp_crud-playlists.md) |
