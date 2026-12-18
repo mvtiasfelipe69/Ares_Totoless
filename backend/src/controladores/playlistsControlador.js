@@ -1,3 +1,4 @@
+import { Playlist, Usuario, Cancion, playlistcancion } from '../modelos/index.js';
 import { Playlist, Usuario, Cancion } from '../modelos/index.js';
 // [IA] inicio
 // ia/2026-12-18_carlitos1009-udp_crud-playlists.md
@@ -107,6 +108,80 @@ export async function eliminarPlaylist(req, res, next)
     return res.status(200).json({
       message: 'Lista de reproducción eliminada.',
       deletedId: idEliminado
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+// [IA] fin
+// [IA] inicio
+// ia/2026-12-18_carlitos1009-udp_endpoints-canciones-playlist.md
+export async function agregarCancionAPlaylist(req, res, next)
+{
+  try 
+  {
+    const { id, cancionId } = req.params;
+    const cancion = await Cancion.findByPk(cancionId);
+    if(!cancion)
+    {
+      return res.status(404).json({
+        error: 'No encontrado',
+        message: 'La canción no existe.'
+      });
+    }
+    const existente = await playlistcancion.findOne(
+     {
+        where: { playlistId: id, cancionId }
+      });
+    if(existente)
+    {
+      return res.status(409).json({
+        error: 'Conflicto',
+        message: 'La canción ya está en la lista de reproducción.'
+      });
+    }
+    await playlistcancion.create({ playlistId: id, cancionId });
+    const playlistActualizada = await Playlist.findByPk(id,
+     {
+        include: [
+          { model: Usuario, as: 'usuario', attributes: ['id', 'nombre', 'email'] },
+          { model: Cancion, as: 'canciones' }
+        ]
+      });
+    return res.status(200).json({
+      message: 'Canción agregada a la lista.',
+      data: playlistActualizada
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+export async function quitarCancionDePlaylist(req, res, next)
+{
+  try 
+  {
+    const { id, cancionId } = req.params;
+    const eliminadas = await playlistcancion.destroy(
+     {
+        where: { playlistId: id, cancionId }
+      });
+    if(!eliminadas)
+    {
+      return res.status(404).json({
+        error: 'No encontrado',
+        message: 'La canción no pertenece a esta lista de reproducción.'
+      });
+    }
+    const playlistActualizada = await Playlist.findByPk(id,
+     {
+        include: [
+          { model: Usuario, as: 'usuario', attributes: ['id', 'nombre', 'email'] },
+          { model: Cancion, as: 'canciones' }
+        ]
+      });
+    return res.status(200).json({
+      message: 'Canción quitada de la lista.',
+      data: playlistActualizada
     });
   } catch (err) {
     return next(err);
