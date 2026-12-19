@@ -11,7 +11,7 @@ export async function listarPlaylists(req, res, next)
     const playlists = await Playlist.findAll(
      {
         include: [
-          { model: Usuario, as: 'usuario', attributes: ['id', 'nombre', 'email'] },
+          { model: Usuario, as: 'usuario', attributes: ['id', 'nombre', 'correo'] },
           { model: Cancion, as: 'canciones' }
         ]
       });
@@ -27,7 +27,7 @@ export async function obtenerPlaylistPorId(req, res, next)
     const playlist = await Playlist.findByPk(req.params.id,
      {
         include: [
-          { model: Usuario, as: 'usuario', attributes: ['id', 'nombre', 'email'] },
+          { model: Usuario, as: 'usuario', attributes: ['id', 'nombre', 'correo'] },
           { model: Cancion, as: 'canciones' }
         ]
       });
