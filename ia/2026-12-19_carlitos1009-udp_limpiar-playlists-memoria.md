@@ -169,12 +169,3 @@ No tengo accesible ahora mismo el ZIP para verificar cada referencia exacta de t
 - Verificación de referencias de playlists en frontend y limpieza de mocks/almacenamiento local residual en js/api.js sin afectar sesión ni token.
 ## Verificación
 - Búsqueda de referencias en el repo y comprobación de carga/creación/eliminación contra la API.
-
-### Commit 3 y Pull Request
-
-1. Commit en tu rama:
-   ```text
-   [IA] refactor(app): quitar datos en memoria de playlists
-   ```[cite: 11]
-2. Haz `git push` de tu rama (sin `force-push` a `main`) y abre el Pull Request hacia `main`[cite: 10, 14].
-3. Antes de pedir review, chequea que no se hayan colado `.env`, `node_modules/` ni `*.sqlite`, y que `ia/README.md` tenga los 3 registros de hoy[cite: 8, 11, 12].
