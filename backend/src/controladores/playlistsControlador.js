@@ -1,5 +1,7 @@
+// [IA] inicio · ia/2026-12-19_mvtiasfelipe69_esqueleto-backend.md
+// (corrección: se eliminó el import duplicado de Playlist, Usuario y Cancion)
+// [IA] fin
 import { Playlist, Usuario, Cancion, playlistcancion } from '../modelos/index.js';
-import { Playlist, Usuario, Cancion } from '../modelos/index.js';
 // [IA] inicio
 // ia/2026-12-18_carlitos1009-udp_crud-playlists.md
 export async function listarPlaylists(req, res, next)

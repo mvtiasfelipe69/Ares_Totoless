@@ -5,9 +5,9 @@ import
   obtenerPlaylistPorId,
   crearPlaylist,
   actualizarPlaylist,
-  eliminarPlaylist
+  eliminarPlaylist,
   agregarCancionAPlaylist,
-  quitarCancionDePlaylist
+  quitarCancionDePlaylist,
 } from '../controladores/playlistsControlador.js';
 import { autenticar } from '../middlewares/autenticar.js';
 import { soloAutorOAdmin } from '../middlewares/soloAutorOAdmin.js';

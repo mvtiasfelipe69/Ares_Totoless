@@ -1,0 +1,20 @@
+{
+  "name": "aresTotoless-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/servidor.js",
+    "start": "node --env-file=.env src/servidor.js",
+    "sembrar": "node --env-file=.env scripts/sembrar.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
+  }
+}
