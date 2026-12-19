@@ -1,7 +1,10 @@
 @baseUrl = http://localhost:3000/api
 @token = REEMPLAZA_CON_UN_JWT_VALIDO
+@tokenUsuario = REEMPLAZA_CON_UN_JWT_DE_USUARIO_NORMAL
 @playlistId = 1
 @cancionId = 1
+
+### PLAYLISTS
 
 ### 1. Listar todas las playlists (pública)
 GET {{baseUrl}}/playlists
@@ -58,3 +61,63 @@ Content-Type: application/json
 {
   "nombre": "No debería crearse"
 }
+
+# [IA] inicio · ia/2026-12-19_mvtiasfelipe69_catalogo-api.md
+### CATÁLOGO (Matías)
+
+### Listar canciones (200 con meta)
+GET {{baseUrl}}/canciones?pagina=1&limite=6
+
+### Buscar y filtrar (200)
+GET {{baseUrl}}/canciones?busqueda=weeknd&genero=Pop&orden=duracion_asc
+
+### Canción por id (200)
+GET {{baseUrl}}/canciones/1
+
+### Canción inexistente (404)
+GET {{baseUrl}}/canciones/9999
+
+### Canciones de un artista, ruta anidada (200)
+GET {{baseUrl}}/artistas/1/canciones
+
+### Artista inexistente (404)
+GET {{baseUrl}}/artistas/9999
+
+### Crear canción sin token (401)
+POST {{baseUrl}}/canciones
+Content-Type: application/json
+
+{ "titulo": "Nueva" }
+
+### Crear canción como usuario normal (403)
+POST {{baseUrl}}/canciones
+Authorization: Bearer {{tokenUsuario}}
+Content-Type: application/json
+
+{ "titulo": "X", "album": "Y", "duracion": 120, "anio": 2020, "artistaId": 1, "generoId": 1 }
+
+### Crear canción con datos inválidos como admin (422)
+POST {{baseUrl}}/canciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titulo": "", "duracion": -1, "anio": 1800, "artistaId": "x", "generoId": 1 }
+
+### Crear canción válida como admin (201)
+POST {{baseUrl}}/canciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titulo": "Prueba", "album": "Demo", "duracion": 180, "anio": 2024, "artistaId": 1, "generoId": 1 }
+
+### Editar canción (200)
+PUT {{baseUrl}}/canciones/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titulo": "St. Chroma (remaster)" }
+
+### Eliminar canción (204)
+DELETE {{baseUrl}}/canciones/18
+Authorization: Bearer {{token}}
+# [IA] fin

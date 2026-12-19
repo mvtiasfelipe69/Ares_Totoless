@@ -450,5 +450,61 @@ async function pedirServidor(ruta, opciones = {}) {
     },
   };
   // [IA] fin
+
+  // [IA] inicio · ia/2026-12-19_mvtiasfelipe69_transporte-http.md
+  const BASE_HTTP = (window.CONFIG?.url || 'http://localhost:3000/api').replace(/\/$/, '');
+
+  // Token de la sesión (lo guarda Yisus). Acuerda la clave con él.
+  function tokenGuardado() {
+    try {
+      return JSON.parse(localStorage.getItem('aresTotoless:token'));
+    } catch {
+      return null;
+    }
+  }
+
+  async function pedirHttp(metodo, ruta, { cuerpo, query } = {}) {
+    const qs = new URLSearchParams(
+      Object.entries(query || {}).filter(([, v]) => v !== undefined && v !== null && v !== ''),
+    ).toString();
+
+    const headers = {};
+    if (cuerpo !== undefined) headers['Content-Type'] = 'application/json';
+    const token = tokenGuardado();
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    let res;
+    try {
+      res = await fetch(`${BASE_HTTP}${ruta}${qs ? `?${qs}` : ''}`, {
+        method: metodo,
+        headers,
+        body: cuerpo !== undefined ? JSON.stringify(cuerpo) : undefined,
+      });
+    } catch {
+      return { ok: false, status: 0, data: null, error: 'No hay conexión con el servidor.' };
+    }
+
+    const json = res.status === 204 ? null : await res.json().catch(() => null);
+    if (!res.ok) {
+      return { ok: false, status: res.status, data: null, error: json?.error ?? `Error ${res.status}`, errores: json?.errores };
+    }
+    return { ok: true, status: res.status, data: json?.data ?? null, error: null, meta: json?.meta };
+  }
+
+  // En modo http, el catálogo llama a la API en vez de leer los mocks.
+  if (window.CONFIG?.modo === 'http') {
+    Object.assign(window.api, {
+      getCanciones: (o = {}) =>
+        pedirHttp('GET', '/canciones', {
+          query: { busqueda: o.busqueda, genero: o.genero, orden: o.orden, pagina: o.pagina, limite: o.limite },
+        }),
+      getCancion: (id) => pedirHttp('GET', `/canciones/${id}`),
+      getArtistas: () => pedirHttp('GET', '/artistas'),
+      getArtista: (id) => pedirHttp('GET', `/artistas/${id}`),
+      getCancionesDeArtista: (id) => pedirHttp('GET', `/artistas/${id}/canciones`),
+      getGeneros: () => pedirHttp('GET', '/generos'),
+    });
+  }
+  // [IA] fin
 })();
 // [IA] fin
