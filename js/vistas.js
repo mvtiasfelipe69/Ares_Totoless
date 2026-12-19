@@ -14,7 +14,13 @@ document.addEventListener('alpine:init', () => {
       if (this.cargando || (this.cargado && !forzar)) return;
       this.cargando = true;
       this.error = null;
-      const respuestas = await Promise.all([api.getCanciones(), api.getArtistas(), api.getGeneros()]);
+      // [IA] inicio · ia/2026-12-19_mvtiasfelipe69_transporte-http.md
+      const respuestas = await Promise.all([
+        api.getCanciones({ limite: 50 }),
+        api.getArtistas(),
+        api.getGeneros(),
+      ]);
+      // [IA] fin
       const fallida = respuestas.find((r) => !r.ok);
       if (fallida) {
         this.error = fallida.error;
@@ -30,49 +36,75 @@ document.addEventListener('alpine:init', () => {
     },
   });
 
+  // [IA] inicio · ia/2026-12-19_mvtiasfelipe69_transporte-http.md
   Alpine.data('explorar', () => ({
     genero: '',
     orden: 'titulo_asc',
     pagina: 1,
     porPagina: 6,
+    resultados: [],
+    meta: { total: 0, pagina: 1, totalPaginas: 1 },
+    cargando: false,
+    error: null,
+    temporizador: null,
+    peticion: 0,
 
     init() {
-      this.$watch('genero', () => (this.pagina = 1));
-      this.$watch('orden', () => (this.pagina = 1));
-      this.$watch('$store.catalogo.busqueda', () => (this.pagina = 1));
+      this.$watch('genero', () => this.reiniciar());
+      this.$watch('orden', () => this.reiniciar());
+      // Espera 300 ms tras la última tecla antes de consultar.
+      this.$watch('$store.catalogo.busqueda', () => {
+        clearTimeout(this.temporizador);
+        this.temporizador = setTimeout(() => this.reiniciar(), 300);
+      });
+      this.cargar();
     },
 
-    get filtradas() {
-      const cat = Alpine.store('catalogo');
-      const termino = cat.busqueda.trim().toLowerCase();
-      const lista = cat.canciones.filter(
-        (c) =>
-          (!this.genero || c.genero === this.genero) &&
-          (!termino || c.titulo.toLowerCase().includes(termino) || c.artista.toLowerCase().includes(termino))
-      );
-      const [campo, dir] = this.orden.split('_');
-      lista.sort((a, b) =>
-        campo === 'titulo' ? a.titulo.localeCompare(b.titulo, 'es') : a.duracion - b.duracion
-      );
-      return dir === 'desc' ? lista.reverse() : lista;
+    reiniciar() {
+      this.pagina = 1;
+      this.cargar();
     },
 
-    get totalPaginas() {
-      return Math.max(1, Math.ceil(this.filtradas.length / this.porPagina));
-    },
+    async cargar() {
+      // Descarta respuestas viejas si el usuario cambia filtros rápido.
+      const numero = ++this.peticion;
+      this.cargando = true;
+      this.error = null;
 
-    get paginadas() {
-      const inicio = (this.pagina - 1) * this.porPagina;
-      return this.filtradas.slice(inicio, inicio + this.porPagina);
+      const res = await window.api.getCanciones({
+        busqueda: Alpine.store('catalogo').busqueda.trim(),
+        genero: this.genero,
+        orden: this.orden,
+        pagina: this.pagina,
+        limite: this.porPagina,
+      });
+
+      if (numero !== this.peticion) return;
+      this.cargando = false;
+
+      if (!res.ok) {
+        this.error = res.error;
+        return;
+      }
+      this.resultados = res.data;
+      this.meta = res.meta;
     },
 
     anterior() {
-      if (this.pagina > 1) this.pagina--;
+      if (this.pagina > 1) {
+        this.pagina--;
+        this.cargar();
+      }
     },
+
     siguiente() {
-      if (this.pagina < this.totalPaginas) this.pagina++;
+      if (this.pagina < this.meta.totalPaginas) {
+        this.pagina++;
+        this.cargar();
+      }
     },
   }));
+  // [IA] fin
 
   Alpine.data('detalleCancion', () => {
     let token = 0; // descarta respuestas de cargas anteriores
