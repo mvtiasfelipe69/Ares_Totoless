@@ -68,7 +68,9 @@ document.addEventListener('alpine:init', () => {
   Alpine.store('playlists', {
     lista: [],
     cargando: false,
+    cargado: false,
     error: null,
+    status: null,
 
     // Vista de detalle (#playlist/ID)
     actual: null,
@@ -95,22 +97,33 @@ document.addEventListener('alpine:init', () => {
     busquedaCancion: '',
     procesandoCancionId: null,
 
-    async cargar() {
-      if (!Alpine.store('sesion')?.activa) {
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
+    async cargar() 
+    {
+      if (!Alpine.store('sesion')?.activa) 
+      {
         this.lista = [];
+        this.cargado = false;
         this.error = null;
+        this.status = null;
         return;
       }
       this.cargando = true;
       this.error = null;
+      this.status = null;
       const res = await window.api.getPlaylists();
       this.cargando = false;
-      if (!res.ok) {
+      this.status = res.status;
+      if (!res.ok) 
+      {
         this.error = res.error;
+        this.cargado = false;
         return;
       }
-      this.lista = res.data;
+      this.lista = Array.isArray(res.data) ? res.data : [];
+      this.cargado = true;
     },
+    // [IA] fin
 
     async cargarDetalle(id) {
       if (!id) return;

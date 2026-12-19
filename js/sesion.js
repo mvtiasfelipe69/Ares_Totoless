@@ -2,6 +2,7 @@
 // Sesión del usuario: store global de Alpine, persistido en localStorage,
 // más el "guardia" que protege las vistas privadas.
 (() => {
+  const CLAVE_TOKEN = 'aresTotoless:token';
   const CLAVE_SESION = 'aresTotoless:sesion';
   const RUTAS_PRIVADAS = ['#vista_playlists', '#playlist', '#perfil'];
   const RUTA_PUBLICA = '#vista_musica';
@@ -38,15 +39,36 @@
       },
 
       // Recibe el usuario que devolvió la API y lo deja como sesión activa.
-      iniciar(usuario) {
-        const { contrasena, password, ...publico } = usuario; // nunca se guarda la contraseña
+      // [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
+      iniciar(usuario, token) 
+      {
+        const { contrasena, password, ...publico } = usuario || {};
         this.usuario = publico;
         localStorage.setItem(CLAVE_SESION, JSON.stringify(publico));
-        if (this.destino) {
+        if (token) 
+        {
+          localStorage.setItem(CLAVE_TOKEN, token);
+        }
+        if (this.destino) 
+        {
           location.hash = this.destino;
           this.destino = null;
         }
       },
+      expirar() 
+      {
+        this.usuario = null;
+        this.destino = location.hash;
+        localStorage.removeItem(CLAVE_SESION);
+        localStorage.removeItem(CLAVE_TOKEN);
+        location.replace(RUTA_PUBLICA);
+        const modal = document.getElementById('modalLogin');
+        if (modal && window.bootstrap) 
+        {
+          bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
+      },
+      // [IA] fin
 
       // [IA] inicio · ia/2026-11-12_yisuscrist67_perfil.md
       // Reemplaza los datos del usuario activo (por ejemplo, después de editar el perfil).
@@ -59,6 +81,8 @@
 
       // Cierra la sesión: borra memoria, localStorage y saca al usuario de vistas privadas.
       cerrar() {
+        localStorage.removeItem(CLAVE_SESION);
+        localStorage.removeItem(CLAVE_TOKEN);
         this.usuario = null;
         this.destino = null;
         localStorage.removeItem(CLAVE_SESION);
