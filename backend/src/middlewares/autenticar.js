@@ -28,7 +28,7 @@ export function soloAdmin(req,res,next){
 }
 
 // [IA] fin
-
+// [IA] inicio · ia/2026-12-19_yisuscrist67_autenticaropcional.md
 export const autenticarOpcional = (req , res , next ) => {
     const header = req.headers.authorization;
     if (!header || !header.startsWith('Bearer ')){
@@ -47,4 +47,4 @@ export const autenticarOpcional = (req , res , next ) => {
         next();
     }
 
-}
+}// [IA] fin
