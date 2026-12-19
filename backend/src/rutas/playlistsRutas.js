@@ -5,7 +5,7 @@ import
   obtenerPlaylistPorId,
   crearPlaylist,
   actualizarPlaylist,
-  eliminarPlaylist
+  eliminarPlaylist,
   agregarCancionAPlaylist,
   quitarCancionDePlaylist
 } from '../controladores/playlistsControlador.js';
