@@ -340,8 +340,6 @@ async function pedirServidor(ruta, opciones = {}) {
     getGeneros(opts = {}) {
       return ejecutar(opts, async () => ok(200, await leerMock('generos')));
     },
-
-    // [IA] inicio · ia/2026-11-12_mvtiasfelipe69_playlists-api.md
     // GET /api/playlists
     // [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
     getPlaylists() 
@@ -395,15 +393,6 @@ async function pedirServidor(ruta, opciones = {}) {
         return ok(200, playlist);
       });
     },
-
-    // DELETE /api/playlists/:id
-    eliminarPlaylist(id, opts = {}) {
-      return sobrePlaylist(id, opts, async ({ lista, playlist }) => {
-        guardarPlaylists(lista.filter((p) => p !== playlist));
-        return ok(200, { id: playlist.id });
-      });
-    },
-
     // POST /api/playlists/:id/canciones   cuerpo: { cancionId }
     agregarCancionAPlaylist(id, cancionId, opts = {}) {
       return sobrePlaylist(id, opts, async ({ lista, playlist }) => {
