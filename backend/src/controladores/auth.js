@@ -33,3 +33,33 @@ export const registrar = async (req, res) => {
   }
 };
 // [IA] fin
+
+// [IA] inicio · ia/2026-12-19_yisuscrist67_login.md
+export const login = async (req, res) => {
+  try {
+    const correo = req.body.correo?.trim().toLowerCase();
+    const password = req.body.password;
+
+    const errores = {}
+  if (!correo) errores.correo = 'correo invalido'
+  if (!password) errores.password = 'contraseña invalida'
+
+if (Object.keys(errores).length > 0) {
+  return res.status(422).json({ error: 'Datos inválidos', errores })
+}
+
+    const usuario = await Usuario.findOne({ where: { correo : correo } })
+
+    const coincide = usuario && await bcrypt.compare(password,usuario.passwordHash)
+
+    if (!coincide) {
+      return res.status(401).json({ error: 'credenciales invalidas' })
+    }
+
+    const token = firmarToken(usuario);
+    return res.status(200).json({ token, usuario: usuarioPrivado(usuario) })
+  } catch (e) {
+    return res.status(500).json({ error: 'Error del servidor' })
+  }
+}
+// [IA] fin
