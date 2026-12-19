@@ -250,7 +250,7 @@
                         Editar
                       </button>
                       <button type="button" class="btn btn-outline-danger btn-sm"
-                        @click="$store.playlists.pedirEliminar(pl)">
+                        @click="$store.playlists.seleccionarParaEliminar(pl)">
                         Eliminar
                       </button>
                     </div>
@@ -273,7 +273,7 @@
                   Editar
                 </button>
                 <button class="btn btn-outline-danger btn-sm" type="button"
-                  @click="$store.playlists.pedirEliminar($store.playlists.actual)">
+                  @click="$store.playlists.seleccionarParaEliminar($store.playlists.actual)">
                   Eliminar
                 </button>
                 <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="modal"
@@ -401,22 +401,30 @@
               </div>
             </div>
 
-            <div x-show="$store.catalogo.cargando" class="text-center py-5">
+            <!-- [IA] inicio · ia/2026-12-19_mvtiasfelipe69_transporte-http.md -->
+            <!-- Cargando -->
+            <div x-show="cargando" class="text-center py-5">
               <div class="spinner-border" role="status"><span class="visually-hidden">Cargando…</span></div>
             </div>
-            <div x-show="!!$store.catalogo.error" :class="{'d-flex': $store.catalogo.error}"
+
+            <!-- Error con reintento -->
+            <div x-show="!cargando && error" :class="{ 'd-flex': !cargando && error }"
               class="alert alert-danger justify-content-between align-items-center" role="alert" style="display: none;">
-              <span x-text="$store.catalogo.error"></span>
-              <button type="button" class="btn btn-sm btn-outline-light"
-                @click="$store.catalogo.cargar(true)">Reintentar</button>
-            </div>
-            <div x-show="$store.catalogo.cargado && !filtradas.length"
-              class="border border-secondary rounded p-4 text-center text-muted" style="display: none;">
-              No se encontraron canciones con esos filtros.
+              <span x-text="error"></span>
+              <button type="button" class="btn btn-sm btn-outline-light" @click="cargar()">Reintentar</button>
             </div>
 
-            <div x-show="$store.catalogo.cargado && filtradas.length" style="display: none;">
-              <p class="small text-secondary" x-text="filtradas.length + ' resultados'"></p>
+            <!-- Vacío -->
+            <div x-show="!cargando && !error && resultados.length === 0"
+              class="border border-secondary rounded p-4 text-center text-secondary" style="display: none;">
+              No se encontraron canciones con esos filtros.
+            </div>
+            <!-- [IA] fin -->
+
+            <!-- [IA] inicio · ia/2026-12-19_mvtiasfelipe69_transporte-http.md -->
+            <div x-show="!cargando && !error && resultados.length > 0" style="display: none;">
+              <p class="small text-secondary" x-text="meta.total + ' resultados'"></p>
+            <!-- [IA] fin -->
               <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                   <thead>
@@ -429,8 +437,8 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <!-- [IA] inicio · ia/2026-11-13_mvtiasfelipe69_reproductor-alpine.md -->
-                    <template x-for="c in paginadas" :key="c.id">
+                    <!-- [IA] inicio · ia/2026-11-13_mvtiasfelipe69_reproductor-alpine.md (actualizado: ia/2026-12-19_mvtiasfelipe69_transporte-http.md cambia paginadas → resultados) -->
+                    <template x-for="c in resultados" :key="c.id">
                       <tr :class="{ 'table-active': $store.reproductor.esActual(c.id) }">
                         <td>
                           <button class="btn btn-sm btn-outline-primary" type="button"
@@ -450,13 +458,15 @@
                   </tbody>
                 </table>
               </div>
+              <!-- [IA] inicio · ia/2026-12-19_mvtiasfelipe69_transporte-http.md -->
               <nav aria-label="Paginación de resultados" class="d-flex justify-content-between align-items-center mt-3">
                 <button type="button" class="btn btn-outline-secondary btn-sm" :disabled="pagina === 1"
                   @click="anterior()">← Anterior</button>
-                <span class="small text-secondary" x-text="'Página ' + pagina + ' de ' + totalPaginas"></span>
-                <button type="button" class="btn btn-outline-secondary btn-sm" :disabled="pagina === totalPaginas"
+                <span class="small text-secondary" x-text="'Página ' + pagina + ' de ' + meta.totalPaginas"></span>
+                <button type="button" class="btn btn-outline-secondary btn-sm" :disabled="pagina === meta.totalPaginas"
                   @click="siguiente()">Siguiente →</button>
               </nav>
+              <!-- [IA] fin -->
             </div>
             <!-- [IA] fin -->
           </div>
@@ -865,7 +875,7 @@
   </div>
 
   <!-- MODAL: CONFIRMAR ELIMINAR PLAYLIST -->
-  <div class="modal fade" id="modalEliminarPlaylist" tabindex="-1" aria-labelledby="modalEliminarPlaylistLabel"
+  <div class="modal fade" id="modalConfirmarEliminar" tabindex="-1" aria-labelledby="modalEliminarPlaylistLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -874,14 +884,15 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          <p class="mb-0">¿Seguro que quieres eliminar <strong x-text="$store.playlists.aEliminar?.nombre"></strong>?
+          <p class="mb-0">¿Seguro que quieres eliminar <strong x-text="$store.playlists.playlistAEliminar?.nombre"></strong>?
             Esta acción no se puede deshacer.</p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
-            :disabled="$store.playlists.eliminando">Cancelar</button>
+            :disabled="$store.playlists.eliminando"
+            @click="$store.playlists.cancelarEliminacion()">Cancelar</button>
           <button type="button" class="btn btn-danger" :disabled="$store.playlists.eliminando"
-            @click="$store.playlists.confirmarEliminar()">
+            @click="$store.playlists.confirmarEliminacion()">
             <span x-show="$store.playlists.eliminando" class="spinner-border spinner-border-sm me-1"
               aria-hidden="true"></span>
             <span x-text="$store.playlists.eliminando ? 'Eliminando…' : 'Sí, eliminar'"></span>
@@ -1030,51 +1041,4 @@
 
             <button type="submit" class="btn btn-primary w-100" :disabled="enviando || exito !== ''">
               <span x-show="enviando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-              <span x-text="enviando ? 'Creando cuenta…' : 'Crear cuenta'">Crear cuenta</span>
-            </button>
-          </form>
-          <p class="text-center small text-muted mt-3 mb-0">
-            ¿Ya tienes cuenta?
-            <button class="btn btn-link btn-sm p-0" type="button" data-bs-toggle="modal"
-              data-bs-target="#modalLogin">Inicia sesión</button>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toasts globales: se dibujan desde Alpine.store('toasts') -->
-  <div class="toast-container position-fixed end-0 p-3" id="contenedor_toasts" aria-live="polite"
-    style="bottom: 4.5rem;">
-    <template x-for="t in $store.toasts.lista" :key="t.id">
-      <div class="toast align-items-center border-0" :class="'text-bg-' + t.tipo" role="status" aria-atomic="true"
-        x-init="$store.toasts.activar($el, t.id)">
-        <div class="d-flex">
-          <div class="toast-body" x-text="t.mensaje"></div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-            aria-label="Cerrar"></button>
-        </div>
-      </div>
-    </template>
-  </div>
-  <!-- [IA] fin -->
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/vistas.js"></script>
-  <!-- [IA] inicio · ia/2026-11-12_yisuscrist67_sesion.md -->
-  <script src="js/sesion.js"></script>
-  <!-- [IA] fin -->
-  <!-- [IA] inicio · ia/2026-11-12_yisuscrist67_arreglo-formularios.md -->
-  <script src="js/toasts.js"></script>
-  <script src="js/formularios.js"></script>
-  <!-- [IA] fin -->
-  <!-- [IA] inicio · ia/2026-11-12_yisuscrist67_perfil.md -->
-  <script src="js/perfil.js"></script>
-  <!-- [IA] fin -->
-  <!-- [IA] inicio · ia/2026-11-13_mvtiasfelipe69_index-playlists -->
-  <script src="js/playlists.js"></script>
-  <!-- [IA] fin -->
-</body>
-
-</html>
+              <span x

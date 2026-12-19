@@ -1,0 +1,27 @@
+<!-- [IA] inicio · ia/2026-12-19_mvtiasfelipe69_esqueleto-backend.md -->
+# Backend AresTotoless
+
+API REST del proyecto. Node 22.12+, Express 5, Sequelize 6 y SQLite.
+
+## Instalación desde un clon limpio
+
+```bash
+cd backend
+npm install
+cp .env.example .env        # Windows: copy .env.example .env
+npm run sembrar
+npm run dev                 # API en http://localhost:3000/api
+```
+
+## Variables de entorno
+
+| Variable | Para qué sirve |
+|---|---|
+| `PUERTO` | Puerto de la API (3000 por defecto). |
+| `JWT_SECRETO` | Firma de los tokens. Obligatoria. |
+| `JWT_EXPIRA` | Duración de la sesión (`2h`, `30m`). |
+| `ORIGEN_FRONTEND` | Orígenes que CORS acepta, separados por comas. Live Server usa el puerto 5500. |
+| `DB_ARCHIVO` | Ruta de la base SQLite, relativa a `backend/`. |
+
+Credenciales de prueba y tabla de endpoints: ver el README raíz.
+<!-- [IA] fin -->
