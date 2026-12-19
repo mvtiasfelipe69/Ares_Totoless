@@ -1,4 +1,7 @@
 // [IA] inicio · ia/2026-12-19_mvtiasfelipe69_modelos-siembra.md
+// [IA] inicio · ia/2026-12-19_yisuscrist67_arreglo-modelos-index.md
+import { Usuario } from './Usuarios.js';
+// [IA] fin
 import { Genero } from './Genero.js';
 import { Artista } from './Artista.js';
 import { Cancion } from './Cancion.js';
@@ -47,4 +50,8 @@ export function configasociacionesplaylists(Usuario, Cancion) {
 }
 // [IA] fin
 
-export { Genero, Artista, Cancion, Playlist, playlistcancion };
+// [IA] inicio · ia/2026-12-19_yisuscrist67_arreglo-modelos-index.md
+configasociacionesplaylists(Usuario, Cancion);
+
+export { Genero, Artista, Cancion, Playlist, playlistcancion, Usuario };
+// [IA] fin
