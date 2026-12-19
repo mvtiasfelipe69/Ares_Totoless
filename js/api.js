@@ -372,7 +372,15 @@ async function pedirServidor(ruta, opciones = {}) {
       });
     },
     // [IA] fin
-
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_modal-eliminar-toast-403.md
+    // DELETE /api/playlists/:id
+      eliminarPlaylist(id) 
+      {
+      return pedirServidor(`/playlists/${id}`, {
+        method: 'DELETE',
+      });
+      },
+    // [IA] fin
     // PATCH /api/playlists/:id   cuerpo: { nombre?, descripcion? }
     editarPlaylist(id, cambios = {}, opts = {}) {
       return sobrePlaylist(id, opts, async ({ usuario, lista, playlist }) => {

@@ -27,3 +27,4 @@ Un archivo por interacción: `ia/AAAA-MM-DD_usuario-github_tema.md`.
 | 2026-12-18 | @carlitos1009-udp | Controlador y rutas CRUD de playlists | [2026-12-18_carlitos1009-udp_crud-playlists.md](./2026-12-18_carlitos1009-udp_crud-playlists.md) |
 | 2026-12-18 | @carlitos1009-udp | Endpoints para agregar y quitar canciones de una playlist y montaje en app.js | [2026-12-18_carlitos1009-udp_endpoints-canciones-playlist.md](./2026-12-18_carlitos1009-udp_endpoints-canciones-playlist.md) |
 | 2026-12-19 | @carlitos1009-udp | Vista de playlists conectada a la API y sesión con JWT | [2026-12-19_carlitos1009-udp_vista-playlists-api.md](./2026-12-19_carlitos1009-udp_vista-playlists-api.md) |
+| 2026-12-19 | @carlitos1009-udp | Modal de eliminar playlist y toast en 403 | [2026-12-19_carlitos1009-udp_modal-eliminar-toast-403.md](./2026-12-19_carlitos1009-udp_modal-eliminar-toast-403.md) |
