@@ -7,7 +7,7 @@ import
   actualizarPlaylist,
   eliminarPlaylist,
   agregarCancionAPlaylist,
-  quitarCancionDePlaylist
+  quitarCancionDePlaylist,
 } from '../controladores/playlistsControlador.js';
 import { autenticar } from '../middlewares/autenticar.js';
 import { soloAutorOAdmin } from '../middlewares/soloAutorOAdmin.js';
