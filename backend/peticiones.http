@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:3000/api
+@token = REEMPLAZA_CON_UN_JWT_VALIDO
+@playlistId = 1
+@cancionId = 1
+
+### 1. Listar todas las playlists (pública)
+GET {{baseUrl}}/playlists
+
+### 2. Obtener una playlist por ID (pública)
+GET {{baseUrl}}/playlists/{{playlistId}}
+
+### 3. Crear una playlist (requiere autenticación)
+POST {{baseUrl}}/playlists
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Mis favoritas de prueba",
+  "descripcion": "Creada desde peticiones.http",
+  "cancionesIds": [1, 2]
+}
+
+### 4. Actualizar playlist con PUT (solo dueño o admin)
+PUT {{baseUrl}}/playlists/{{playlistId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Playlist actualizada",
+  "descripcion": "Descripción editada"
+}
+
+### 5. Actualizar playlist con PATCH (solo dueño o admin)
+PATCH {{baseUrl}}/playlists/{{playlistId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Solo cambio el nombre"
+}
+
+### 6. Agregar una canción a la playlist (solo dueño o admin)
+POST {{baseUrl}}/playlists/{{playlistId}}/canciones/{{cancionId}}
+Authorization: Bearer {{token}}
+
+### 7. Quitar una canción de la playlist (solo dueño o admin)
+DELETE {{baseUrl}}/playlists/{{playlistId}}/canciones/{{cancionId}}
+Authorization: Bearer {{token}}
+
+### 8. Eliminar playlist (solo dueño o admin)
+DELETE {{baseUrl}}/playlists/{{playlistId}}
+Authorization: Bearer {{token}}
+
+### 9. Prueba de error 401 (sin token en ruta protegida)
+POST {{baseUrl}}/playlists
+Content-Type: application/json
+
+{
+  "nombre": "No debería crearse"
+}
