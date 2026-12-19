@@ -44,3 +44,4 @@ Un archivo por interacción: `ia/AAAA-MM-DD_usuario-github_tema.md`.
 | 2026-12-19 | @yisuscrist67 | Serializadores usuarioPublico y usuarioPrivado (sin hash) | backend/src/utils/serializar.js | [2026-12-19_yisuscrist67_serializar.md](2026-12-19_yisuscrist67_serializar.md) |
 | 2026-12-19 | @yisuscrist67 | Registro de usuarios con validación y bcrypt (POST /api/auth/registro) | backend/src/controladores/auth.js, backend/src/rutas/auth.js | [2026-12-19_yisuscrist67_registro.md](2026-12-19_yisuscrist67_registro.md) |
 | 2026-12-19 | @yisuscrist67 | Login con JWT y bcrypt.compare (POST /api/auth/login) | backend/src/controladores/auth.js, backend/src/rutas/auth.js | [2026-12-19_yisuscrist67_login.md](2026-12-19_yisuscrist67_login.md) |
+| 2026-12-19 | @yisuscrist67 | Arreglo: exportar Usuario y activar asociaciones de playlists | backend/src/modelos/index.js | [2026-12-19_yisuscrist67_arreglo-modelos-index.md](2026-12-19_yisuscrist67_arreglo-modelos-index.md) |
