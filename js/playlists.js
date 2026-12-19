@@ -68,7 +68,9 @@ document.addEventListener('alpine:init', () => {
   Alpine.store('playlists', {
     lista: [],
     cargando: false,
+    cargado: false,
     error: null,
+    status: null,
 
     // Vista de detalle (#playlist/ID)
     actual: null,
@@ -88,29 +90,40 @@ document.addEventListener('alpine:init', () => {
     },
 
     // Modal Eliminar
-    aEliminar: null,
+    playlistAEliminar: null,
     eliminando: false,
 
     // Modal Añadir canción
     busquedaCancion: '',
     procesandoCancionId: null,
 
-    async cargar() {
-      if (!Alpine.store('sesion')?.activa) {
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
+    async cargar() 
+    {
+      if (!Alpine.store('sesion')?.activa) 
+      {
         this.lista = [];
+        this.cargado = false;
         this.error = null;
+        this.status = null;
         return;
       }
       this.cargando = true;
       this.error = null;
+      this.status = null;
       const res = await window.api.getPlaylists();
       this.cargando = false;
-      if (!res.ok) {
+      this.status = res.status;
+      if (!res.ok) 
+      {
         this.error = res.error;
+        this.cargado = false;
         return;
       }
-      this.lista = res.data;
+      this.lista = Array.isArray(res.data) ? res.data : [];
+      this.cargado = true;
     },
+    // [IA] fin
 
     async cargarDetalle(id) {
       if (!id) return;
@@ -190,31 +203,66 @@ document.addEventListener('alpine:init', () => {
       }
     },
 
-    pedirEliminar(pl) {
-      this.aEliminar = pl;
-      bootstrap.Modal.getOrCreateInstance(document.getElementById('modalEliminarPlaylist')).show();
-    },
-
-    async confirmarEliminar() {
-      if (!this.aEliminar) return;
-      this.eliminando = true;
-      const res = await window.api.eliminarPlaylist(this.aEliminar.id);
-      this.eliminando = false;
-
-      if (!res.ok) {
-        Alpine.store('toasts')?.mostrar(res.error, 'danger');
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_modal-eliminar-toast-403.md
+  seleccionarParaEliminar(playlist) 
+  {
+    this.playlistAEliminar = playlist;
+    const modal = document.getElementById('modalConfirmarEliminar');
+    if (modal && window.bootstrap) 
+    {
+      bootstrap.Modal.getOrCreateInstance(modal).show();
+    }
+  },
+  cancelarEliminacion() 
+  {
+    this.playlistAEliminar = null;
+    const modal = document.getElementById('modalConfirmarEliminar');
+    if (modal && window.bootstrap) 
+    {
+      bootstrap.Modal.getOrCreateInstance(modal).hide();
+    }
+  },
+  async confirmarEliminacion() 
+  {
+    if (!this.playlistAEliminar || this.eliminando) return;
+    const id = this.playlistAEliminar.id;
+    this.eliminando = true;
+    const res = await window.api.eliminarPlaylist(id);
+    this.eliminando = false;
+    if (!res.ok) 
+    {
+      if (res.status === 403) 
+      {
+        Alpine.store('toasts')?.mostrar(
+          'No tienes permisos para eliminar esta playlist.',
+          'danger'
+        );
         return;
       }
-
-      bootstrap.Modal.getInstance(document.getElementById('modalEliminarPlaylist'))?.hide();
-      Alpine.store('toasts')?.mostrar('Playlist eliminada', 'success');
-      this.aEliminar = null;
-      await this.cargar();
-
-      if (location.hash.startsWith('#playlist/')) {
-        location.hash = '#vista_playlists';
+      if (res.status === 401) 
+      {
+        return;
       }
-    },
+      Alpine.store('toasts')?.mostrar(
+        res.error || 'No se pudo eliminar la playlist.',
+        'danger'
+      );
+      return;
+    }
+    this.lista = this.lista.filter((playlist) => String(playlist.id) !== String(id));
+    this.playlistAEliminar = null;
+    const modal = document.getElementById('modalConfirmarEliminar');
+    if (modal && window.bootstrap) 
+    {
+      bootstrap.Modal.getOrCreateInstance(modal).hide();
+    }
+    Alpine.store('toasts')?.mostrar('Playlist eliminada correctamente.', 'success');
+    if (location.hash.startsWith('#playlist/')) 
+    {
+      location.hash = '#vista_playlists';
+    }
+  },
+  // [IA] fin
 
     get cancionesFiltradasModal() {
       const todas = Alpine.store('catalogo')?.canciones || [];

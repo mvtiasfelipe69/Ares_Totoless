@@ -1,6 +1,58 @@
 // [IA] inicio · ia/2026-11-11_mvtiasfelipe69_api_js.md
 (() => {
   const CLAVE_CONFIG = 'aresTotoless:config'; // { forzarError: 500, probFalla: 0.3 }
+// [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
+const API_BASE = 'http://localhost:3000/api';
+async function pedirServidor(ruta, opciones = {}) {
+  try 
+  {
+    const token = localStorage.getItem('aresTotoless:token');
+    const respuesta = await fetch(`${API_BASE}${ruta}`, {
+      method: opciones.method || 'GET',
+      headers: 
+      {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      ...(opciones.body ? { body: JSON.stringify(opciones.body) } : {}),
+    });
+    const resultado = await respuesta.json().catch(() => ({}));
+    if (respuesta.status === 401) 
+      {
+      Alpine.store('sesion')?.expirar();
+      return 
+      {
+        ok: false,
+        status: 401,
+        error: 'Tu sesión ha caducado. Inicia sesión nuevamente.',
+        errores: {},
+      };
+    }
+    if (!respuesta.ok) 
+      {
+      return {
+        ok: false,
+        status: respuesta.status,
+        error: resultado.error || resultado.message || 'Error del servidor.',
+        errores: resultado.errores || {},
+      };
+    }
+    return 
+    {
+      ok: true,
+      status: respuesta.status,
+      data: resultado.data ?? resultado,
+    };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: 'No se pudo conectar con el servidor.',
+      errores: {},
+    };
+  }
+}
+// [IA] fin
   const cache = {};
 
   const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -288,15 +340,13 @@
     getGeneros(opts = {}) {
       return ejecutar(opts, async () => ok(200, await leerMock('generos')));
     },
-
-    // [IA] inicio · ia/2026-11-12_mvtiasfelipe69_playlists-api.md
     // GET /api/playlists
-    getPlaylists(opts = {}) {
-      return conSesion(opts, async (usuario) => {
-        const propias = (await leerPlaylists()).filter((p) => p.usuarioId === usuario.id);
-        return ok(200, propias.map((p) => ({ ...p, totalCanciones: p.cancionIds.length })));
-      });
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
+    getPlaylists() 
+    {
+      return pedirServidor('/playlists');
     },
+// [IA] fin
 
     // GET /api/playlists/:id
     getPlaylist(id, opts = {}) {
@@ -310,26 +360,25 @@
     },
 
     // POST /api/playlists   cuerpo: { nombre, descripcion }
-    crearPlaylist(datos = {}, opts = {}) {
-      return conSesion(opts, async (usuario) => {
-        const v = validarPlaylist(datos);
-        if (v.error) return fallo(400, v.error);
-        const lista = await leerPlaylists();
-        if (nombreRepetido(lista, usuario.id, v.nombre)) {
-          return fallo(409, 'Ya tienes una playlist con ese nombre');
-        }
-        const nueva = {
-          id: String(Math.max(0, ...lista.map((p) => Number(p.id) || 0)) + 1),
-          nombre: v.nombre,
-          descripcion: v.descripcion,
-          usuarioId: usuario.id,
-          cancionIds: [],
-        };
-        guardarPlaylists([...lista, nueva]);
-        return ok(201, nueva);
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_vista-playlists-api.md
+    crearPlaylist(datos = {}) 
+    {
+      return pedirServidor('/playlists', 
+      {
+        method: 'POST',
+        body: datos,
       });
     },
-
+    // [IA] fin
+    // [IA] inicio · ia/2026-12-19_carlitos1009-udp_modal-eliminar-toast-403.md
+    // DELETE /api/playlists/:id
+      eliminarPlaylist(id) 
+      {
+      return pedirServidor(`/playlists/${id}`, {
+        method: 'DELETE',
+      });
+      },
+    // [IA] fin
     // PATCH /api/playlists/:id   cuerpo: { nombre?, descripcion? }
     editarPlaylist(id, cambios = {}, opts = {}) {
       return sobrePlaylist(id, opts, async ({ usuario, lista, playlist }) => {
@@ -344,15 +393,6 @@
         return ok(200, playlist);
       });
     },
-
-    // DELETE /api/playlists/:id
-    eliminarPlaylist(id, opts = {}) {
-      return sobrePlaylist(id, opts, async ({ lista, playlist }) => {
-        guardarPlaylists(lista.filter((p) => p !== playlist));
-        return ok(200, { id: playlist.id });
-      });
-    },
-
     // POST /api/playlists/:id/canciones   cuerpo: { cancionId }
     agregarCancionAPlaylist(id, cancionId, opts = {}) {
       return sobrePlaylist(id, opts, async ({ lista, playlist }) => {

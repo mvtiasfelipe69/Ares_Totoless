@@ -250,7 +250,7 @@
                         Editar
                       </button>
                       <button type="button" class="btn btn-outline-danger btn-sm"
-                        @click="$store.playlists.pedirEliminar(pl)">
+                        @click="$store.playlists.seleccionarParaEliminar(pl)">
                         Eliminar
                       </button>
                     </div>
@@ -273,7 +273,7 @@
                   Editar
                 </button>
                 <button class="btn btn-outline-danger btn-sm" type="button"
-                  @click="$store.playlists.pedirEliminar($store.playlists.actual)">
+                  @click="$store.playlists.seleccionarParaEliminar($store.playlists.actual)">
                   Eliminar
                 </button>
                 <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="modal"
@@ -875,7 +875,7 @@
   </div>
 
   <!-- MODAL: CONFIRMAR ELIMINAR PLAYLIST -->
-  <div class="modal fade" id="modalEliminarPlaylist" tabindex="-1" aria-labelledby="modalEliminarPlaylistLabel"
+  <div class="modal fade" id="modalConfirmarEliminar" tabindex="-1" aria-labelledby="modalEliminarPlaylistLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -884,14 +884,15 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          <p class="mb-0">¿Seguro que quieres eliminar <strong x-text="$store.playlists.aEliminar?.nombre"></strong>?
+          <p class="mb-0">¿Seguro que quieres eliminar <strong x-text="$store.playlists.playlistAEliminar?.nombre"></strong>?
             Esta acción no se puede deshacer.</p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
-            :disabled="$store.playlists.eliminando">Cancelar</button>
+            :disabled="$store.playlists.eliminando"
+            @click="$store.playlists.cancelarEliminacion()">Cancelar</button>
           <button type="button" class="btn btn-danger" :disabled="$store.playlists.eliminando"
-            @click="$store.playlists.confirmarEliminar()">
+            @click="$store.playlists.confirmarEliminacion()">
             <span x-show="$store.playlists.eliminando" class="spinner-border spinner-border-sm me-1"
               aria-hidden="true"></span>
             <span x-text="$store.playlists.eliminando ? 'Eliminando…' : 'Sí, eliminar'"></span>
